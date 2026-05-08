@@ -128,14 +128,3 @@ export function interpolateZoneColors(progress: number): ZoneColors {
 }
 
 export const ZONE_ORDER: AcademicYear[] = [1, 2, 3, 4]
-
-export const MODULE_NAMES: string[] = [
-  'Dashboard',
-  'Year Roadmap',
-  'Curriculum Reality Check',
-  'Skill Depth',
-  'Expedition Board',
-  'Mentor Sonar',
-  'Profile',
-  'Settings',
-]
