@@ -5,7 +5,7 @@ import VanillaTilt from 'vanilla-tilt'
 import { MODULES } from '@/types'
 import type { ModuleCard } from '@/types'
 
-function ModuleCard({ mod, index }: { mod: ModuleCard; index: number }) {
+function ModuleCardItem({ mod, index }: { mod: ModuleCard; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export function ModulesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {MODULES.map((mod, i) => (
-            <ModuleCard key={mod.name} mod={mod} index={i} />
+            <ModuleCardItem key={mod.name} mod={mod} index={i} />
           ))}
         </div>
       </div>

@@ -4,9 +4,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { interpolateZoneColors } from '@/lib/zones'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export function ZoneBackground() {
+  if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       ScrollTrigger.create({

@@ -1,12 +1,7 @@
 'use client'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { getZoneConfig } from '@/lib/zones'
-import type { AcademicYear } from '@/types'
-
-interface ZoneContextValue {
-  year: AcademicYear
-  setYear: (year: AcademicYear) => void
-}
+import type { AcademicYear, ZoneContextValue } from '@/types'
 
 const ZoneContext = createContext<ZoneContextValue>({
   year: 1,

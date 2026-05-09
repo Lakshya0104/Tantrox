@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
@@ -30,6 +30,8 @@ export function TentacleSegment({ index }: TentacleSegmentProps) {
   )
 
   const suctionPositions = useMemo(() => curve.getPoints(8).slice(2), [curve])
+
+  useEffect(() => () => { tubeGeom.dispose() }, [tubeGeom])
 
   useFrame(({ clock }) => {
     if (!meshRef.current) return

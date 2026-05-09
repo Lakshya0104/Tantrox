@@ -32,8 +32,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   events: {
-    async signIn({ user, isNewUser }) {
-      if (!isNewUser || !user.email || !user.id) return
+    async signIn({ user }) {
+      if (!user.email || !user.id) return
       const supabase = createServerClient()
       await supabase.from('users').upsert(
         {
