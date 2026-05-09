@@ -109,7 +109,7 @@ export function ZoneScrollSection() {
         viewport={{ once: true }}
         transition={{ delay: 0.2 }}
       >
-        The deeper you go, the more you've grown. Each year has its own atmosphere, its own demands, its own UI.
+        The deeper you go, the more you&apos;ve grown. Each year has its own atmosphere, its own demands, its own UI.
       </motion.p>
 
       <div className="flex flex-col gap-32 max-w-3xl mx-auto">

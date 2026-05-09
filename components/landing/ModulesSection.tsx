@@ -9,8 +9,9 @@ function ModuleCard({ mod, index }: { mod: ModuleCard; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!cardRef.current) return
-    VanillaTilt.init(cardRef.current, {
+    const el = cardRef.current
+    if (!el) return
+    VanillaTilt.init(el, {
       max: 12,
       speed: 400,
       glare: true,
@@ -18,8 +19,9 @@ function ModuleCard({ mod, index }: { mod: ModuleCard; index: number }) {
       perspective: 1000,
     })
     return () => {
-      if (cardRef.current && (cardRef.current as any).vanillaTilt) {
-        (cardRef.current as any).vanillaTilt.destroy()
+      const tiltEl = el as HTMLDivElement & { vanillaTilt?: { destroy: () => void } }
+      if (tiltEl.vanillaTilt) {
+        tiltEl.vanillaTilt.destroy()
       }
     }
   }, [])
@@ -89,7 +91,7 @@ export function ModulesSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
         >
-          Everything you actually need. Nothing you don't.
+          Everything you actually need. Nothing you don&apos;t.
         </motion.p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

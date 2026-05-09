@@ -46,7 +46,7 @@ export function ProblemSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
         >
-          You're expected to do
+          You&apos;re expected to do
           <br />
           <span style={{ color: 'var(--zone-accent)' }}>two jobs at once.</span>
         </motion.h2>
